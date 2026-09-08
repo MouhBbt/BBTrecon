@@ -37,7 +37,7 @@ class CommonCrawlHarvester:
         async with aiohttp.ClientSession(
             timeout=timeout,
             connector=connector,
-            headers={"User-Agent": "BBTrecon/0.1"},
+            headers={"User-Agent": "ULTrecon/0.1"},
         ) as session:
             indexes = await self._get_latest_indexes(session)
             tasks = [

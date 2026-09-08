@@ -20,7 +20,7 @@ class HTTPResolver:
         async with aiohttp.ClientSession(
             timeout=timeout,
             connector=connector,
-            headers={"User-Agent": "BBTrecon/0.1"},
+            headers={"User-Agent": "ULTrecon/0.1"},
         ) as session:
             tasks = [self._probe_host(session, semaphore, host) for host in subdomains]
             results = await asyncio.gather(*tasks, return_exceptions=True)

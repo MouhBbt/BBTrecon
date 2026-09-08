@@ -10,9 +10,10 @@ from typing import Any
 from rich.console import Console
 from rich.table import Table
 
-from bbtrecon.modules.commoncrawl import CommonCrawlHarvester
-from bbtrecon.modules.resolver import HTTPResolver
-from bbtrecon.modules.subdomain import SubdomainEnumerator
+from ultrecon import __version__
+from ultrecon.modules.commoncrawl import CommonCrawlHarvester
+from ultrecon.modules.resolver import HTTPResolver
+from ultrecon.modules.subdomain import SubdomainEnumerator
 
 
 @dataclass(slots=True)
@@ -42,7 +43,7 @@ class ReconOrchestrator:
     async def run(self) -> dict[str, Any]:
         self.output_dir.mkdir(parents=True, exist_ok=True)
 
-        self.console.print(f"[bold cyan]BBTrecon[/bold cyan] scanning [bold]{self.config.domain}[/bold]")
+        self.console.print(f"[bold cyan]ULTrecon[/bold cyan] scanning [bold]{self.config.domain}[/bold]")
 
         subdomains: list[str] = []
         alive_endpoints: list[str] = []
@@ -107,8 +108,8 @@ class ReconOrchestrator:
         archived_urls: list[str],
     ) -> dict[str, Any]:
         return {
-            "tool": "BBTrecon",
-            "package": "reconforge",
+            "tool": "ULTrecon",
+            "version": __version__,
             "domain": self.config.domain,
             "generated_at": datetime.now(timezone.utc).isoformat(),
             "configuration": {

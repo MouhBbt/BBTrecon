@@ -1,4 +1,11 @@
 __pycache__/
 *.py[cod]
 .venv/
+venv/
 output/
+
+# packaging / build artifacts
+*.egg-info/
+.eggs/
+build/
+dist/

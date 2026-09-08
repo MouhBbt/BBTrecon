@@ -8,7 +8,7 @@ from rich.logging import RichHandler
 
 def setup_logging(verbose: bool = False, log_file: Path | None = None) -> logging.Logger:
     level = logging.DEBUG if verbose else logging.INFO
-    logger = logging.getLogger("bbtrecon")
+    logger = logging.getLogger("ultrecon")
     logger.setLevel(level)
     logger.handlers.clear()
     logger.propagate = False
@@ -31,7 +31,7 @@ def setup_logging(verbose: bool = False, log_file: Path | None = None) -> loggin
 
 
 def get_logger(name: str) -> logging.Logger:
-    parent = logging.getLogger("bbtrecon")
+    parent = logging.getLogger("ultrecon")
     logger = parent.getChild(name)
     if parent.handlers:
         logger.setLevel(parent.level)
